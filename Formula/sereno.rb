@@ -6,7 +6,7 @@ class Sereno < Formula
   # El asset suelto de la release, no el tarball del tag: el repo lleva un GIF de
   # demo de 1,7 MB que no pinta nada en una instalacion. Esto son 244 KB.
   url "https://github.com/ElRaxy/sereno/releases/download/v1.42.0/sereno"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "7ac8a46eedb5947a7cbfb1ac7c90db7575b5feda155611da4b3c895925899873"
   license "MIT"
 
   livecheck do
@@ -22,7 +22,7 @@ class Sereno < Formula
   # quien seguia las instrucciones recibia un `command not found`.
   resource "sereno-cuota" do
     url "https://github.com/ElRaxy/sereno/releases/download/v1.42.0/sereno-cuota"
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    sha256 "5ce13b49fcfd2c13402567ebe2a01a38d1ae665a8dbd759552f8a9724f104310"
   end
 
   def install

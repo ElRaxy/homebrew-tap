@@ -5,8 +5,8 @@ class Sereno < Formula
   homepage "https://github.com/ElRaxy/sereno"
   # El asset suelto de la release, no el tarball del tag: el repo lleva un GIF de
   # demo de 1,7 MB que no pinta nada en una instalacion. Esto son 244 KB.
-  url "https://github.com/ElRaxy/sereno/releases/download/v1.41.0/sereno"
-  sha256 "6fae1998e752ec4a14e598544fb8ccca7ce10cd5c2e29440baab25fd85dd8f01"
+  url "https://github.com/ElRaxy/sereno/releases/download/v1.42.0/sereno"
+  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "MIT"
 
   livecheck do
@@ -15,6 +15,15 @@ class Sereno < Formula
   end
 
   depends_on "python@3.13"
+
+  # El sidecar de la cuota. Va como `resource` y no como una segunda formula porque no
+  # tiene version propia: viaja con la del programa y se publica en la misma release.
+  # Estuvo tres versiones documentado en el README sin que lo instalara nadie, asi que
+  # quien seguia las instrucciones recibia un `command not found`.
+  resource "sereno-cuota" do
+    url "https://github.com/ElRaxy/sereno/releases/download/v1.42.0/sereno-cuota"
+    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  end
 
   def install
     # La v1.13.0 se publico con un asset que NO era el programa —un log de git, por una
@@ -37,6 +46,22 @@ class Sereno < Formula
     # Tools no resuelve a nada. Apuntarlo al python de esta formula es lo que hace
     # que la dependencia declarada sirva de algo.
     rewrite_shebang detected_python_shebang, bin/"sereno"
+
+    # El sidecar, con la misma vara. No lleva `VERSION` —no tiene numero propio— asi que
+    # la segunda mitad del veredicto es una marca suya: el fichero que escribe.
+    resource("sereno-cuota").stage do
+      cuota = (Pathname.pwd/"sereno-cuota").read
+      cuota_shebang_ok = cuota.start_with?("#!/usr/bin/env python3\n")
+      cuota_marca_ok = cuota.include?("cuota.json")
+      odie <<~EOS if !cuota_shebang_ok || !cuota_marca_ok
+        what was downloaded is not sereno-cuota
+          starts with the shebang: #{cuota_shebang_ok}
+          writes cuota.json: #{cuota_marca_ok}
+      EOS
+
+      bin.install "sereno-cuota"
+    end
+    rewrite_shebang detected_python_shebang, bin/"sereno-cuota"
   end
 
   test do
@@ -55,5 +80,11 @@ class Sereno < Formula
 
     # Un flag que no existe se dice, no se traga.
     assert_match "sereno", shell_output("#{bin}/sereno --noexiste 2>&1", 2)
+
+    # El sidecar: que ESTE y que arranque. `--help` es lo unico suyo que no abre una
+    # conexion ni toca el llavero — cualquier otra invocacion preguntaria a Anthropic, y
+    # un `test do` que necesita red no vale como comprobacion de empaquetado.
+    assert_predicate bin/"sereno-cuota", :executable?
+    assert_match "sereno-cuota", shell_output("#{bin}/sereno-cuota --help")
   end
 end

@@ -5,8 +5,8 @@ class Sereno < Formula
   homepage "https://github.com/ElRaxy/sereno"
   # El asset suelto de la release, no el tarball del tag: el repo lleva un GIF de
   # demo de 1,7 MB que no pinta nada en una instalacion. Esto son 244 KB.
-  url "https://github.com/ElRaxy/sereno/releases/download/v1.40.0/sereno"
-  sha256 "a1ca72e094a59e8aa0ee69ba9c7593fad1b816f8ad4d0848332372aa23826836"
+  url "https://github.com/ElRaxy/sereno/releases/download/v1.41.0/sereno"
+  sha256 "6fae1998e752ec4a14e598544fb8ccca7ce10cd5c2e29440baab25fd85dd8f01"
   license "MIT"
 
   livecheck do

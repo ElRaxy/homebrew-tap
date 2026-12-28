@@ -10,7 +10,7 @@ brew install elraxy/tap/sereno
 
 See what every coding-agent session on your machine is actually doing —
 a single-file, stdlib-only terminal UI over the sessions of Claude Code
-(and the history of Codex, Gemini and Antigravity).
+(and the session lists of Codex, Gemini, Kilo and Antigravity).
 
 Source, docs and issues: **[ElRaxy/sereno](https://github.com/ElRaxy/sereno)**.
 Bug reports about `sereno` itself go there, not here; this repo only carries
